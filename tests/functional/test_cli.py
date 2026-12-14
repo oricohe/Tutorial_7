@@ -72,3 +72,18 @@ def test_sc5_refused_input_exits_with_2():
     assert result.returncode == 2
     assert result.stderr.startswith("error:")
     assert result.stdout == ""
+
+
+def test_sc2_program_says_no_at_23_km():
+    result = run("--distance", "23", "--payload", "2")   # run the program, like a dispatcher
+    assert result.returncode == 1                          # exit code 1 = not feasible
+    assert "battery left: 91.1 Wh" in result.stdout        # from the SC2 table
+    assert "feasible: no" in result.stdout
+
+
+def test_sc2_program_says_yes_at_22_km():
+    result = run("--distance", "22", "--payload", "2")
+    assert result.returncode == 0                          # exit code 0 = feasible
+    assert "battery left: 108.9 Wh" in result.stdout       # from the SC2 table
+    assert "feasible: yes" in result.stdout
+    
